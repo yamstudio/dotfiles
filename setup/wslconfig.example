@@ -1,0 +1,14 @@
+# Template for the Windows-side WSL2 config. Not managed by install.sh.
+# Copy to %USERPROFILE%\.wslconfig, size memory to the host (leave ~4 GB for
+# Windows), then apply with `wsl --shutdown` from Windows and reopen WSL.
+
+[wsl2]
+memory=12GB
+swap=4GB
+
+# Keys in this section have moved between releases; unknown keys only warn.
+[experimental]
+# Return idle page cache to Windows instead of holding it.
+autoMemoryReclaim=gradual
+# Let the virtual disk shrink automatically when files are deleted.
+sparseVhd=true

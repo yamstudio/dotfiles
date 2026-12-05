@@ -21,6 +21,13 @@ fi
 
 # Paths: keep $path free of duplicates and only add directories that exist.
 typeset -U path
+# .NET comes from Microsoft's dotnet-install script into ~/.dotnet (no distro package, which lags behind the SDK
+# band some projects pin). DOTNET_ROOT lets the host find it; the tools directory holds global tools.
+if [[ -x $HOME/.dotnet/dotnet ]]; then
+  export DOTNET_ROOT="$HOME/.dotnet"
+  export DOTNET_CLI_TELEMETRY_OPTOUT=1
+  path=("$DOTNET_ROOT" $path)
+fi
 for dir in "$HOME/.local/bin" "$HOME/.dotnet/tools"; do
   if [[ -d $dir ]]; then
     path=("$dir" $path)
