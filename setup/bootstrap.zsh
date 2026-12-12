@@ -13,6 +13,7 @@ setopt err_exit no_unset pipe_fail
 readonly SCRIPT=${${(%):-%x}:A}
 readonly SETUP=${SCRIPT:h}
 integer DRY_RUN=0
+WSL_CONF=/etc/wsl.conf
 
 log() { print -u2 -r -- "$@" }
 
@@ -93,6 +94,32 @@ install_az_extensions() {
   done
 }
 
+# Copies wsl.conf into place (it is root's, so no symlink), backing up any
+# different one. Takes effect after "wsl --shutdown" on the Windows side.
+install_wsl_conf() {
+  local src=$SETUP/wsl.conf
+  if [[ $(</proc/sys/kernel/osrelease) != *[Mm]icrosoft* ]]; then
+    return
+  fi
+  if [[ -e $WSL_CONF && "$(<$WSL_CONF)" == "$(<$src)" ]]; then
+    log "  [+] $WSL_CONF is up to date."
+    return
+  fi
+  # A default user that doesn't exist would break logging in.
+  if ! grep -qxF "default=$USER" $src; then
+    log "  [!] $src names a different default user; not installing it."
+    return
+  fi
+  if [[ -e $WSL_CONF ]]; then
+    local backup=$HOME/.dotfiles-backup/wsl.conf.$(date +%Y%m%d%H%M%S)
+    log "  [*] Backing up $WSL_CONF to $backup."
+    run mkdir -p -- ${backup:h}
+    run cp -- $WSL_CONF $backup
+  fi
+  log "  [*] Installing $WSL_CONF; run \"wsl --shutdown\" from Windows to apply."
+  run sudo install -m 644 -- $src $WSL_CONF
+}
+
 main() {
   local -a opt_n opt_h
   zparseopts -D -E -- n=opt_n h=opt_h || { usage; exit 2 }
@@ -105,6 +132,7 @@ main() {
   fi
 
   install_packages
+  install_wsl_conf
   install_claude
   install_dotnet
   install_az_extensions
