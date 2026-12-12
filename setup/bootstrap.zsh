@@ -48,10 +48,6 @@ run_installer() {
 }
 
 install_packages() {
-  if (( ! $+commands[pacman] )); then
-    log "  [!] No pacman; skipping system packages."
-    return
-  fi
   local -a packages=(${${(f)"$(<$SETUP/packages/pacman.txt)"}:#\#*})
   log "[*] Installing pacman packages..."
   run sudo pacman -Syu --needed $packages

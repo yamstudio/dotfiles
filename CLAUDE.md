@@ -27,10 +27,6 @@ machine-specific lines such as credential helper paths.
 
 - **WSL (Arch Linux)**: the primary machine and the validation target. Test
   here. Package manager is `pacman`.
-- **Two Ubuntu VMs in Azure**: also targets, with `apt`. The same dotfiles must
-  work on both Arch and Ubuntu, so don't hardcode a package manager, distro
-  paths, or WSL-only assumptions (such as `$WSL_DISTRO_NAME`) without a guard.
-  Passing on WSL does not prove it works on Ubuntu; say so when it matters.
 - **An old MacBook (Homebrew)**: rarely used, probably out of date, and not
   available for testing. Much of the original config was written for it and
   later validated on WSL. macOS-specific config was removed when the repo was
