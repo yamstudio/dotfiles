@@ -15,6 +15,7 @@ Machine-specific or private config belongs in untracked local files such as
 - `setup/bootstrap.zsh`: rebuilds a fresh machine (packages, vendor installers,
   then `install.sh`)
 - `setup/packages/pacman.txt`: hand-curated list of explicitly installed packages
+- `setup/wsl.conf`: copied to `/etc/wsl.conf` by `bootstrap.zsh`
 - `systemd/user/`: user services; their config files stay out of the repo
 - `bin/gh-audit`: read-only check of GitHub repos against the desired state
   (the rules are in the script; repo names are arguments, never committed)
