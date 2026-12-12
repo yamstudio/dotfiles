@@ -84,5 +84,5 @@
     }
   },
   "leetcode.workspaceFolder": "/home/yqin/repos/leetcode",
-  "dotnetAcquisitionExtension.sharedExistingDotnetPath": "/usr/sbin/dotnet"
+  "dotnetAcquisitionExtension.sharedExistingDotnetPath": "/home/yqin/.dotnet/dotnet"
 }
