@@ -16,6 +16,8 @@ Machine-specific or private config belongs in untracked local files such as
   then `install.sh`)
 - `setup/packages/pacman.txt`: hand-curated list of explicitly installed packages
 - `systemd/user/`: user services; their config files stay out of the repo
+- `bin/gh-audit`: read-only check of GitHub repos against the desired state
+  (the rules are in the script; repo names are arguments, never committed)
 - `.vscode/dotfiles.code-workspace`: workspace file for this repo
 
 Files in `$HOME` are symlinks into the checkout, so editing the repo changes
