@@ -1,0 +1,2 @@
+# Keep line endings as LF everywhere (zsh breaks on CRLF), whatever a checkout's autocrlf says.
+* text=auto eol=lf

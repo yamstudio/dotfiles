@@ -1,0 +1,7 @@
+# Editor leftovers
+*.swp
+*.swo
+*~
+
+# Machine-specific or private overrides
+*.local
