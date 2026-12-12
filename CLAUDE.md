@@ -1,7 +1,8 @@
 # CLAUDE.md
 
 Personal dotfiles. **This repo is public**: never commit hostnames, IPs, keys,
-tokens, account details, or anything describing what the machines are used for.
+tokens, account details, resource names, or anything about particular work or
+projects. Listing the software a machine installs is fine.
 Machine-specific or private config belongs in untracked local files such as
 `~/.zshrc.local`, which `.zshrc` sources if present.
 
@@ -11,6 +12,10 @@ Machine-specific or private config belongs in untracked local files such as
 - `settings.json`: VS Code settings; linked into the VS Code Server machine
   settings when that directory exists
 - `setup/install.sh`: idempotent installer (see below)
+- `setup/bootstrap.zsh`: rebuilds a fresh machine (packages, vendor installers,
+  then `install.sh`)
+- `setup/packages/pacman.txt`: hand-curated list of explicitly installed packages
+- `systemd/user/`: user services; their config files stay out of the repo
 - `.vscode/dotfiles.code-workspace`: workspace file for this repo
 
 Files in `$HOME` are symlinks into the checkout, so editing the repo changes

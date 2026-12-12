@@ -1,0 +1,11 @@
+[Unit]
+Description=Shadowsocks local SOCKS5 proxy
+After=network-online.target
+
+[Service]
+ExecStart=/usr/bin/sslocal -c %h/.config/sslocal/config.json
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target

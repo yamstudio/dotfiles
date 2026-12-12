@@ -1,0 +1,52 @@
+# Explicitly installed pacman packages (official repos only).
+# One package per line; comments go on their own lines.
+
+# System
+base
+sudo
+openssh
+wget
+pacman-contrib
+reflector
+
+# Shell and everyday tools
+zsh
+vim
+git
+github-cli
+jq
+parallel
+
+# Development
+python
+python-pdm
+nodejs
+npm
+jdk-openjdk
+podman
+azure-cli
+terraform
+
+# Apps and utilities
+shadowsocks-rust
+toot
+perl-image-exiftool
+graphviz
+ghostscript
+
+# LaTeX
+texlive-latex
+texlive-latexextra
+texlive-fontsrecommended
+texlive-luatex
+texlive-xetex
+
+# Playwright system libraries (headless Chromium)
+at-spi2-core
+alsa-lib
+mesa
+libxkbcommon
+libxcomposite
+libxdamage
+libxfixes
+libxrandr
