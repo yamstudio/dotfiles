@@ -9,12 +9,6 @@ if [[ -d $ZSH/custom/plugins/zsh-syntax-highlighting ]]; then
   plugins+=(zsh-syntax-highlighting)
 fi
 
-# Reuse one ssh-agent across shells instead of spawning one per shell.
-if [[ -d $HOME/.ssh ]]; then
-  zstyle :omz:plugins:ssh-agent lazy yes
-  plugins+=(ssh-agent)
-fi
-
 if [[ -r $ZSH/oh-my-zsh.sh ]]; then
   source "$ZSH/oh-my-zsh.sh"
 fi
