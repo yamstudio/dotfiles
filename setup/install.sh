@@ -86,24 +86,6 @@ link_file() {
   run ln -s -- $src $target
 }
 
-# Links the proxy's user service, and enables it only where its config exists.
-# The config holds the server and password, so it is never kept in this repo.
-setup_sslocal() {
-  if [[ ! -x /usr/bin/sslocal ]]; then
-    return
-  fi
-  link_file $DOTFILES/systemd/user/sslocal.service \
-    $HOME/.config/systemd/user/sslocal.service
-  if [[ ! -e $HOME/.config/sslocal/config.json ]]; then
-    log "  [!] Restore ~/.config/sslocal/config.json, then re-run to enable sslocal."
-  elif systemctl --user is-enabled --quiet sslocal.service 2>/dev/null; then
-    log "  [+] sslocal.service is already enabled."
-  else
-    log "  [*] Enabling sslocal.service..."
-    run systemctl --user enable --now sslocal.service
-  fi
-}
-
 main() {
   local -a opt_n opt_h
   zparseopts -D -E -- n=opt_n h=opt_h || { usage; exit 2 }
@@ -127,8 +109,6 @@ main() {
     link_file $DOTFILES/settings.json \
       $HOME/.vscode-server/data/Machine/settings.json
   fi
-
-  setup_sslocal
 
   log "[+] Done. Put machine-specific or private settings in ~/.zshrc.local."
 }

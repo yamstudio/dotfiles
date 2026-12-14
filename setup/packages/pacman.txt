@@ -14,6 +14,7 @@ zsh
 vim
 git
 github-cli
+git-crypt
 jq
 parallel
 diffutils
@@ -29,7 +30,6 @@ azure-cli
 terraform
 
 # Apps and utilities
-shadowsocks-rust
 toot
 perl-image-exiftool
 graphviz
