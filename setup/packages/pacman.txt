@@ -31,7 +31,6 @@ terraform
 
 # Apps and utilities
 toot
-perl-image-exiftool
 graphviz
 ghostscript
 
