@@ -10,5 +10,5 @@ swap=4GB
 [experimental]
 # Return idle page cache to Windows instead of holding it.
 autoMemoryReclaim=gradual
-# Let the virtual disk shrink automatically when files are deleted.
-sparseVhd=true
+# Off: sparse virtual disks are a suspected risk for ext4 corruption.
+sparseVhd=false
