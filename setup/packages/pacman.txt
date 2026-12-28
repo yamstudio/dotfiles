@@ -19,6 +19,13 @@ jq
 parallel
 diffutils
 
+# Disks and install media
+arch-install-scripts
+btrfs-progs
+dosfstools
+gptfdisk
+wimlib
+
 # Development
 python
 python-pdm
