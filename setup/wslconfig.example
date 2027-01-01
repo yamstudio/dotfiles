@@ -12,3 +12,8 @@ swap=4GB
 autoMemoryReclaim=gradual
 # Off: sparse virtual disks are a suspected risk for ext4 corruption.
 sparseVhd=false
+
+# Never stop an idle distro, so background services keep running. Applies to
+# every distro; `wsl --shutdown` and reboots still stop them.
+[general]
+instanceIdleTimeout=-1
